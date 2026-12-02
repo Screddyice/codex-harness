@@ -2,7 +2,10 @@
 # Two tests drive macOS-only tools and are skipped here; they still run on
 # the Mac (see the CI section of README.md).
 when:
-  event: [push, pull_request, manual]
+  - event: pull_request
+  - event: push
+    branch: ${CI_REPO_DEFAULT_BRANCH}
+  - event: manual
 
 steps:
   shellcheck:
