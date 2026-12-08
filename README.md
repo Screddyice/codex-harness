@@ -54,6 +54,31 @@ cd codex-harness
 The install examples do not create accounts, connect OAuth services, or copy secret
 values. Register MCP servers with `codex mcp add` and authenticate each server separately.
 
+## Cloud environments
+
+Cloud machines start fresh. Add this line to the setup script of each Codex cloud environment, and
+to the install step of any Cursor or Claude cloud environment whose agents run the Codex CLI:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Screddyice/codex-harness/main/scripts/cloud-bootstrap.sh | bash || echo "codex harness not installed"
+```
+
+`scripts/cloud-bootstrap.sh` writes `examples/AGENTS.md.global.example` into `~/.codex/AGENTS.md`
+(and `$CODEX_HOME/AGENTS.md` when set) between `<!-- codex-harness:managed:start -->` and
+`<!-- codex-harness:managed:end -->`; text outside the markers is kept and a second run changes
+nothing. It then runs [claude-code-harness](https://github.com/Screddyice/claude-code-harness)'s
+`scripts/cloud-components.sh codex`, the same pieces every harness gets:
+
+- `/consult` and smart-agents' `operational-lessons` in `~/.codex/skills` and `~/.agents/skills`
+- smart-agents' `corpus_search` server in `~/.codex/config.toml`, from its `examples/codex-cloud-install.sh`
+- Token Monitor's token tracking: its pinned cloud collector, with `token-hub-report codex` as a Codex `Stop` hook
+
+It installs no Claude plugin and writes no secret. Set the corpus token and the Token Monitor hub
+secret in the environment's secret settings, as smart-agents and Token Monitor describe. The
+`|| echo` keeps a GitHub outage from failing the build, so read the log for
+`cloud-bootstrap: Codex harness <commit> installed`. Review hooks and the `consult_peer` server
+come from llm-jury's cloud install.
+
 ## Configuration
 
 Codex reads user configuration from `~/.codex/config.toml`. Keep durable project rules in
