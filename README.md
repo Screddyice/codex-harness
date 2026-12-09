@@ -4,7 +4,10 @@
 It packages the useful parts of the shared agent setup around Codex's own configuration,
 hooks, MCP registry, plugins, and `codex exec` interface.
 
-The repository keeps Codex settings and plugins separate from Claude Code.
+The repository keeps Codex settings and plugins separate from Claude Code. The other agents have their own
+harness repos: [claude-code-harness](https://github.com/Screddyice/claude-code-harness),
+[cursor-harness](https://github.com/Screddyice/cursor-harness) and
+[devin-harness](https://github.com/Screddyice/devin-harness).
 The optional cross-review hook invokes the installed Claude CLI through `llmjury`;
 it does not install Claude settings or plugins.
 
