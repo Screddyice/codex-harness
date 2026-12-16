@@ -24,19 +24,12 @@ or unapproved personal data out of its external requests. Preserve probabilities
 and receipts; it never grants permission for external actions. The full routing
 block is in the global instruction example.
 
-## Optional cross-CLI review
+## Second opinion on request
 
-Install the `llmjury` CLI separately and confirm `llmjury review-hook --help` works.
-The example registers `llmjury review-hook --host codex` as a Stop hook with a
-600-second timeout. The other CLI reviews uncommitted changes: first against HEAD,
-then against the previous session snapshot. Review state lives under
-`~/.llmjury/review-hook/`.
-
-Clean trees, non-Git directories, excluded origins, nested calls and an explicit
-`LLMJURY_CROSS_REVIEW=off` are skipped. A missing CLI, timeout or error allows the
-turn to finish. Silence is not proof of approval. Supported findings still need
-fixes and the repository's real checks. The hook never grants merge, deploy or
-sending permission.
+Another model reviews work only when the user asks for it, with `/consult` or a plain request
+for a second opinion. The skill makes one call to llm-jury's `consult_peer` MCP tool. This
+profile registers no review hook: the automatic Stop and first-edit reviews were removed in
+December 2026. Check a peer's answer against the code and run the repository's real checks.
 
 Merge hook entries into the active settings; do not overwrite unrelated hooks.
 This repository does not vendor the review engine, ClaudeMem, Corpus, JEV or gstack.
@@ -65,5 +58,4 @@ Codex reads `~/.codex/config.toml` and the optional `~/.codex/hooks.json`.
 The example puts model/access settings at TOML root (not under `[features]`).
 Its full-access/no-prompt values mirror the observed local profile; change them
 before use when narrower access is appropriate. MCP examples use placeholders.
-The older scaffold/auto-push hooks are in `hooks.legacy.json.example`; do not
-install them just to enable cross-review.
+The older scaffold/auto-push hooks are in `hooks.legacy.json.example`.

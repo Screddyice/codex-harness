@@ -25,20 +25,22 @@ output="$(CODEX_HOME="$codex_home" "$repo_root/scripts/audit-codex-harness.sh" "
 printf '%s\n' "$output" | grep -q 'PASS: Codex harness audit'
 printf '%s\n' "$output" | grep -q 'plugin-managed Codex hooks'
 
-# The installed standalone profile uses llm-jury, without legacy scaffold hooks.
+# Any standalone hooks are fine, including the empty group a removed review hook leaves.
 cat > "$codex_home/hooks.json" <<'EOF'
-{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"\"$HOME/.local/bin/llmjury\" review-hook --host codex","timeout":600}]}]}}
+{"hooks":{"Stop":[{"hooks":[]},{"hooks":[{"type":"command","command":"other-stop-hook"}]}]}}
 EOF
 output="$(CODEX_HOME="$codex_home" "$repo_root/scripts/audit-codex-harness.sh" "$workspace")"
 printf '%s\n' "$output" | grep -q 'PASS: Codex harness audit'
 
-# A review for the other host (or an echoed command) is not a Codex hook.
-for command in 'llmjury review-hook --host claude' 'echo llmjury review-hook --host codex'; do
+# Peer review runs only on request, so an automatic review hook is a finding.
+for command in 'llmjury review-hook --host codex' 'python /lib/provider_review_hook.py codex' \
+    'python /lib/peer_consult_mcp.py after-edit-codex'; do
   printf '{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"%s"}]}]}}\n' "$command" > "$codex_home/hooks.json"
-  if CODEX_HOME="$codex_home" "$repo_root/scripts/audit-codex-harness.sh" "$workspace" >/dev/null 2>&1; then
-    echo 'FAIL: a non-Codex review command was accepted' >&2
+  if output="$(CODEX_HOME="$codex_home" "$repo_root/scripts/audit-codex-harness.sh" "$workspace" 2>&1)"; then
+    echo "FAIL: an automatic review hook was accepted: $command" >&2
     exit 1
   fi
+  printf '%s\n' "$output" | grep -q 'registers an automatic peer review'
 done
 printf '{malformed\n' > "$codex_home/hooks.json"
 if CODEX_HOME="$codex_home" "$repo_root/scripts/audit-codex-harness.sh" "$workspace" >/dev/null 2>&1; then
