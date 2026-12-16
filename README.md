@@ -14,7 +14,7 @@ it does not install Claude settings or plugins.
 ## Current profile (2026-10-23)
 
 The current profile uses stock Codex, ClaudeMem work state, Corpus retrieval, JEV
-routing and the optional Claude ↔ Codex review hook. See
+routing and a second opinion on request (`/consult`). See
 [the current profile](docs/current-harness.md) and
 [global instructions](examples/AGENTS.md.global.example).
 
@@ -49,9 +49,8 @@ cd codex-harness
 
 # Review and merge these files into the matching user configuration:
 # examples/config.toml.example         -> ~/.codex/config.toml
-# examples/hooks.json.example          -> ~/.codex/hooks.json
 # examples/AGENTS.md.global.example     -> ~/.codex/AGENTS.md
-# Edit placeholder paths and install the optional llmjury CLI before using its hook.
+# Edit placeholder paths before use.
 ```
 
 The install examples do not create accounts, connect OAuth services, or copy secret
@@ -79,8 +78,8 @@ nothing. It then runs [claude-code-harness](https://github.com/Screddyice/claude
 It installs no Claude plugin and writes no secret. Set the corpus token and the Token Monitor hub
 secret in the environment's secret settings, as smart-agents and Token Monitor describe. The
 `|| echo` keeps a GitHub outage from failing the build, so read the log for
-`cloud-bootstrap: Codex harness <commit> installed`. Review hooks and the `consult_peer` server
-come from llm-jury's cloud install.
+`cloud-bootstrap: Codex harness <commit> installed`. The `consult_peer` server
+comes from llm-jury's cloud install.
 
 ## Configuration
 
@@ -88,9 +87,9 @@ Codex reads user configuration from `~/.codex/config.toml`. Keep durable project
 `AGENTS.md`. Use `examples/config.toml.example` as a starting point and replace its trust
 path before use.
 
-Codex hooks receive a JSON event on stdin. The current `examples/hooks.json.example`
-registers `llmjury review-hook --host codex` on Stop. Install `llmjury` separately,
-merge the hook with existing entries and verify the command is available.
+Codex hooks receive a JSON event on stdin. The current profile registers none of
+its own. Another model reviews work only when you ask, through `/consult`, and
+`scripts/audit-codex-harness.sh` fails when `~/.codex/hooks.json` registers an automatic review.
 
 `examples/hooks.legacy.json.example` retains the older initializer, auto-push and
 local-review profile for deliberate opt-in. It is not part of the current default.

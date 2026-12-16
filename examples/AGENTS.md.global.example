@@ -45,19 +45,12 @@ check before claiming it works.
   retired lifecycle/checkpoint commands are not requirements unless the current
   project installs and documents them.
 
-### Automatic Claude ↔ Codex review
+### Second opinion on request
 
-The optional profile registers `llmjury review-hook --host codex` as a Stop hook
-in `~/.codex/hooks.json`. The counterpart agent has its own independent profile.
-It asks the other CLI to review uncommitted changes: the first review compares
-against HEAD, later reviews against the prior session snapshot. A fix pass is
-not reviewed again until the next turn. State lives in `~/.llmjury/review-hook/`.
-
-The hook skips clean trees, non-Git directories, excluded origins, nested runs, and
-an explicit `LLMJURY_CROSS_REVIEW=off`. A missing CLI, timeout or error allows
-the turn to finish. Silence is therefore not evidence of approval. Address
-supported findings and run the relevant checks yourself. This hook neither
-creates PRs nor authorizes merges, deployment, sending or other external actions.
+Ask another model for a second opinion only when the user asks (`/consult`, "second
+opinion", "ask another model"), through llm-jury's `consult_peer` MCP tool. Never
+start one yourself and never register a review hook. The answer is advisory: check it
+against the code and run the relevant checks yourself.
 <!-- harness-current:end -->
 
 <!-- jev-routing:start -->

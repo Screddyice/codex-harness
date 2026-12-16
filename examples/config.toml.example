@@ -63,8 +63,7 @@ enabled = true
 [plugins."superpowers@openai-curated-remote"]
 enabled = true
 
-# Enable Codex lifecycle hooks. Copy examples/hooks.json.example to
-# ~/.codex/hooks.json when installing the optional cross-review hook.
+# Enable Codex lifecycle hooks, for any you add to ~/.codex/hooks.json.
 [features]
 hooks = true
 js_repl = false
