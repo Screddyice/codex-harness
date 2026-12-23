@@ -9,7 +9,7 @@
 # including eleven that had just been fixed and resubmitted.
 #
 # That is the exact failure the script exists to prevent: two sessions wrote the
-# same fix for hyperscale#94 on 2026-08-31 because neither could see the work
+# same fix for another-repo#94 on 2026-08-31 because neither could see the work
 # was already done. A tool that reports "needs work" for finished work does not
 # fail safe; it causes the duplicate.
 

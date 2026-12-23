@@ -156,9 +156,9 @@ run
 # 6. Two rejecters, one of whom is the author -> only the other is requested.
 : > "$posted"
 export MOCK_REVIEWS='example-owner CHANGES_REQUESTED
-noyaabraham1 CHANGES_REQUESTED'
+reviewer-b CHANGES_REQUESTED'
 run
-grep -qx 'noyaabraham1' "$posted" || fail "a non-author rejecter must still be re-requested"
+grep -qx 'reviewer-b' "$posted" || fail "a non-author rejecter must still be re-requested"
 grep -qx 'example-owner' "$posted" && fail "the author was re-requested alongside a real reviewer"
 
 # 7. A failed re-request is loud. The silent version of this failure IS the bug:

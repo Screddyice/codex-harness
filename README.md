@@ -305,9 +305,8 @@ watchdog tests suppress notifications while exercising synthetic thresholds.
 
 ## CI
 
-Crow runs `.woodpecker.yaml` on every push and pull request, on the linux/arm64 agent
-on Shawn's Mac. A green `ci/crow/...` status on the PR head is the merge check. The
-pipeline has two steps. The first runs `shellcheck -S warning` over every shell script,
+GitHub Actions runs `.github/workflows/ci.yml` on pull requests and on pushes to `main`.
+It has two jobs. The first runs `shellcheck -S warning` over every shell script,
 including the extensionless `scripts/qwen`. The second parses every script, runs
 `scripts/verify.sh` and `scripts/audit-client-boundary.sh`, then runs each
 `scripts/test-*` file. It installs `jq` and `ripgrep`, which the audits need.
@@ -316,19 +315,6 @@ Two tests drive tools that only exist on macOS, so CI skips them and they still 
 run on the Mac before you change the scripts they cover: `test-kernel-zone-watchdog.sh`
 (`zprint`, `vm_stat`, `launchctl`) and `test-set-gui-env.sh` (values read back from
 `launchctl`).
-
-To run the same pipeline locally:
-
-```bash
-DOCKER_HOST=unix://$HOME/.colima/default/docker.sock ~/.local/bin/crow exec --local \
-  --repo-path "$PWD" --backend-engine docker --pipeline-event push \
-  --commit-branch "$(git branch --show-current)" --commit-sha "$(git rev-parse HEAD)" \
-  --repo Screddyice/codex-harness .woodpecker.yaml
-```
-
-A push made while the Mac is asleep or offline gets no CI run, because GitHub does not
-retry the webhook and there is no GitHub CI to fall back on. Push again once the Mac is
-back, or start the pipeline with `crow pipeline create`.
 
 ## Sanitization
 
@@ -340,17 +326,3 @@ Test fixtures use placeholder owners and reviewers such as `example-owner` and
 ## License
 
 [MIT](LICENSE)
-
-## CI on Crow: one build per commit (2026-12-02)
-
-Crow CI on the src box (https://ci.os.shawn-reddy.com) builds pull requests, manual
-runs and pushes to the default branch. A push to any other branch no longer builds
-on its own, because the pull request build already covers that commit. This halves
-the builds per pull request and the GitHub API calls Crow makes for them.
-
-## GitHub Actions is a by-hand fallback (2026-12-04)
-
-`.github/workflows/ci.yml` repeats checks that Crow already runs, so it no longer starts on
-pull requests or pushes and a commit is never built twice. The workflow is also switched off
-in the repo's Actions settings. To use it when Crow is down, switch it on
-(`gh workflow enable ci.yml`) and start it by hand (`gh workflow run ci.yml --ref <branch>`).
