@@ -30,7 +30,7 @@ Another model reviews work only when the user asks for it, with `/consult`,
 `/plg-consult`, or a plain request for a second opinion. `/plg-consult` compares
 the peer result with the current answer and keeps the better one. This profile
 registers no review hook and no Linear hook. Checkout review uses Implegence
-`cmem-push` and Devin only. Check a peer's answer against the code and run the
+PLG Push (`Implegence/plg-push`) and Devin only. Check a peer's answer against the code and run the
 repository's real checks.
 
 Merge hook entries into the active settings; do not overwrite unrelated hooks.

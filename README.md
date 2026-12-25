@@ -15,7 +15,7 @@ This harness does not install Claude settings or plugins.
 
 The current profile uses stock Codex, ClaudeMem work state, Corpus retrieval, JEV
 routing and a second opinion on request (`/consult`, `/plg-consult`). Cloud
-bootstrap also installs PLG skills and Implegence `cmem-push` with Devin-only
+bootstrap also installs PLG skills and Implegence PLG Push with Devin-only
 checkout review. See
 [the current profile](docs/current-harness.md) and
 [global instructions](examples/AGENTS.md.global.example).
