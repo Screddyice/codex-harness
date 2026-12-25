@@ -1,7 +1,7 @@
 # Current harness profile — 2026-10-23
 
 The checked-in current profile follows the installed stock host runtime, with
-ClaudeMem task state, Corpus retrieval, JEV routing and optional cross-CLI review.
+ClaudeMem task state, Corpus retrieval, JEV routing and a second opinion on request.
 It is a portable template, not a backup of private account state.
 
 ## Instructions and task state
@@ -26,10 +26,12 @@ block is in the global instruction example.
 
 ## Second opinion on request
 
-Another model reviews work only when the user asks for it, with `/consult` or a plain request
-for a second opinion. The skill makes one call to llm-jury's `consult_peer` MCP tool. This
-profile registers no review hook: the automatic Stop and first-edit reviews were removed in
-December 2026. Check a peer's answer against the code and run the repository's real checks.
+Another model reviews work only when the user asks for it, with `/consult`,
+`/plg-consult`, or a plain request for a second opinion. `/plg-consult` compares
+the peer result with the current answer and keeps the better one. This profile
+registers no review hook and no Linear hook. Checkout review uses Implegence
+PLG Push (`Implegence/plg-push`) and Devin only. Check a peer's answer against the code and run the
+repository's real checks.
 
 Merge hook entries into the active settings; do not overwrite unrelated hooks.
 This repository does not vendor the review engine, ClaudeMem, Corpus, JEV or gstack.

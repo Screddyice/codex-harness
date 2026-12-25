@@ -47,10 +47,12 @@ check before claiming it works.
 
 ### Second opinion on request
 
-Ask another model for a second opinion only when the user asks (`/consult`, "second
-opinion", "ask another model"), through llm-jury's `consult_peer` MCP tool. Never
-start one yourself and never register a review hook. The answer is advisory: check it
-against the code and run the relevant checks yourself.
+Ask another model for a second opinion only when the user asks (`/consult`, `/plg-consult`, "second
+opinion", "ask another model"), through llm-jury's `consult_peer` MCP tool. `/plg-consult`
+decides whether the peer result is better than the current answer. Never start one yourself
+and never register a review hook or a Linear hook. Checkout review uses Implegence
+PLG Push (`Implegence/plg-push`) and Devin only. The answer is advisory: check it against the code and run the
+relevant checks yourself.
 <!-- harness-current:end -->
 
 <!-- jev-routing:start -->
