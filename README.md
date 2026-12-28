@@ -8,13 +8,15 @@ The repository keeps Codex settings and plugins separate from Claude Code. The o
 harness repos: [claude-code-harness](https://github.com/Screddyice/claude-code-harness),
 [cursor-harness](https://github.com/Screddyice/cursor-harness) and
 [devin-harness](https://github.com/Screddyice/devin-harness).
-The optional cross-review hook invokes the installed Claude CLI through `llmjury`;
-it does not install Claude settings or plugins.
+Peer review runs only when someone asks, through `/consult` or `/plg-consult`.
+This harness does not install Claude settings or plugins.
 
 ## Current profile (2026-10-23)
 
 The current profile uses stock Codex, ClaudeMem work state, Corpus retrieval, JEV
-routing and a second opinion on request (`/consult`). See
+routing and a second opinion on request (`/consult`, `/plg-consult`). Cloud
+bootstrap also installs PLG skills and Implegence PLG Push with Devin-only
+checkout review. See
 [the current profile](docs/current-harness.md) and
 [global instructions](examples/AGENTS.md.global.example).
 
@@ -35,7 +37,7 @@ Run `scripts/audit-client-boundary.sh` after changing plugin or installer files.
 
 - `AGENTS.md` templates for workspace and project guidance.
 - ClaudeMem work-state guidance; optional legacy `.codex-harness/` scaffolding.
-- An optional cross-CLI Stop review hook plus legacy PR/review utilities.
+- On-request peer review through `/consult` or `/plg-consult`, plus legacy PR utilities.
 - Read-only diagnostics for Codex, MCP startup, provider reachability, and hook registration.
 - A resource-aware `qwen` launcher for local Codex and Qwen Code sessions.
 - A Codex-only swarm runner that isolates bounded tasks in git worktrees.
