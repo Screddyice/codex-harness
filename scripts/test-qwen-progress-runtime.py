@@ -69,7 +69,7 @@ class RuntimeTests(unittest.TestCase):
                    QWEN_HARNESS_ROOT=str(ROOT), QWEN_PROGRESS_STATE_DIR=str(root / 'progress'),
                    QWEN_DISABLE_AUTO_TITLE='1', OPENAI_API_KEY='fixture',
                    OPENAI_BASE_URL=url, QWEN_SESSION_MODEL='fixture', QWEN_FAST_MODEL='fixture', QWEN_LOCAL_BASE_URL=url)
-        for key in ['OPENAI_API_KEY', 'OPENROUTER_API_KEY', 'GOOGLE_API_KEY', 'GEMINI_API_KEY']:
+        for key in ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'OPENROUTER_API_KEY', 'GOOGLE_API_KEY', 'GEMINI_API_KEY']:
             env.pop(key, None)
         proc = subprocess.run(['node', BIN, '--auth-type', 'openai', '--model', 'fixture',
                                '--openai-base-url', url, '-y', '-p', prompt, '-o', 'stream-json'] + (['--append-system-prompt', append_prompt] if append_prompt else []),
